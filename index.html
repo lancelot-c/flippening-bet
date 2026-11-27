@@ -77,7 +77,8 @@ a{color:inherit}
 .btn-yellow:hover{background:#F6EC5C}
 .btn-ghost{background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.2)}
 .btn-ghost:hover{background:rgba(255,255,255,.15)}
-.btn-sm{height:42px;padding:0 18px;font-size:14px}
+.btn-sm{height:42px;padding:0 18px;gap:8px;font-size:14px}
+.btn .tg{width:18px;height:18px}
 
 /* announcement */
 .announce{display:block;background:var(--yellow);text-align:center;font-size:15px;padding:11px var(--gut);text-decoration:none}
@@ -264,12 +265,36 @@ section{padding:clamp(80px,11vw,150px) 0}
 @media(max-width:960px){.risk ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.risk ul{grid-template-columns:minmax(0,1fr)}}
 
+/* closing call to action */
+.cta{
+  position:relative;z-index:1;overflow:hidden;background:var(--cream);text-align:center;
+  padding:clamp(120px,15vw,200px) 0 clamp(84px,10.5vw,140px);border-radius:0 0 var(--r-panel) var(--r-panel);
+}
+.cta-pills{position:absolute;inset:0;pointer-events:none}
+.cta-pills svg{display:block;width:100%;height:100%}
+.cta-pills rect{fill:var(--yellow)}
+.cta::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:400px;max-height:40%;pointer-events:none;
+  background:radial-gradient(147.57% 102.54% at 50% 100%,var(--yellow) 26.92%,rgba(251,242,126,0) 100%);
+}
+.cta .wrap{position:relative;z-index:2}
+.cta-inner{display:flex;flex-direction:column;align-items:center;gap:40px;max-width:760px;margin:0 auto 45px}
+.cta h2{font-size:clamp(44px,5.6vw,78px);line-height:1.05}
+.btn-black{background:var(--ink);color:#fff}
+.btn-black:hover{background:#2A2520}
+.btn-lg{height:64px;padding:0 32px;gap:12px;font-size:20px}
+.btn-lg svg{width:20px;height:20px}
+.btn .arr{transition:transform .2s ease-out}
+.btn:hover .arr{transform:translateX(4px)}
+.cta .to-top{padding:16px 32px;font-size:17px;font-weight:500;text-decoration:none}
+@media(max-width:520px){.btn-lg{height:56px;padding:0 26px;font-size:17px}}
+
 @media(max-width:520px){
   .hero .actions .btn{height:48px;padding:0 20px;font-size:15px}
   .chart-side{flex-direction:column;align-items:flex-start}
 }
 
-footer{background:var(--night);color:var(--faint);border-top:1px solid var(--night-line);padding:36px 0 40px}
+footer{background:var(--night);color:var(--faint);padding:calc(36px + var(--r-panel)) 0 40px;margin-top:calc(-1 * var(--r-panel))}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
@@ -281,6 +306,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .fillmask rect{animation:none;transform:none}
   .status li.pending .ck{animation:none}
   .btn:hover{transform:none}
+  .btn:hover .arr{transform:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -289,7 +315,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <!-- <a class="announce" href="#join"><b>We’re opening to a small first cohort.</b> <span>Request early access.</span></a> -->
 
-<div class="hero">
+<div id="top" class="hero">
   <div class="wrap">
     <header class="nav">
       <a class="mark" href="#">
@@ -308,7 +334,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <a href="#scenarios">Scenarios</a>
         <a href="#risk">Risks</a>
       </nav>
-      <a class="btn btn-yellow btn-sm" href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">Chat with us on Telegram</a>
+      <a class="btn btn-yellow btn-sm" href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">
+        <svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Join our Telegram
+      </a>
     </header>
 
     <!-- <p class="eyebrow">ETH / BTC &nbsp;·&nbsp; options carry</p> -->
@@ -316,7 +345,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div>
         <h1>Get paid to wait <span class="flip">for the flippening</span></h1>
         <p class="lede">
-            Weekly option premiums grow your ETH stack as ETH closes in on BTC.
+            Weekly option premiums grow your ETH stack as ETH outperforms BTC.
         </p>
         <p class="sublede">
           The ratio ETH/BTC has been about to flip since 2017. Maybe this cycle, maybe never —
@@ -528,7 +557,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="step">
         <div class="num">03</div>
         <h3>Do nothing</h3>
-        <p>The selling of the BTC call options earns weekly USDC premiums. When BTC goes up, you lose on the call options but the loss is compensated by ETH going up and the weekly premiums. When BTC goes down, premiums are used to buy more ETH at lower prices.</p>
+        <p>The selling of the BTC call options generates weekly USDC premiums. When BTC goes up, you lose on the call options but the loss is compensated by ETH going up and the weekly premiums. When BTC goes down, premiums are used to buy more ETH at lower prices.</p>
       </div>
       <div class="step">
         <div class="num">04</div>
@@ -688,6 +717,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
+<!-- CTA -->
+<section id="start" class="cta">
+  <div class="cta-pills" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cta-inner">
+      <h2>Get paid while the flippening takes its time</h2>
+      <a class="btn btn-black btn-lg" href="https://testnet.derive.xyz/vaults" target="_blank" rel="noopener noreferrer">Deposit ETH
+        <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="to-top" href="#top">Back to top</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>Flippening.bet — Get paid to wait for the flippening</span>
@@ -729,6 +772,97 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     targets.forEach(function(t){ io.observe(t); });
   } else {
     targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+  // CTA backdrop: rows of pills that merge, split and slide. Each pill is drawn
+  // by one rect per slot; rects in the same pill overlap exactly, so it reads as one shape.
+  var host = document.querySelector('.cta-pills');
+  if (host){
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 900, PITCH = 120, CELL = 100, X0 = -80, SLOTS = 9, ROWS = 5, MAXLEN = 4;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (ROWS * PITCH - 20));
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin slice');
+    var rects = [];
+    for (var r = 0; r < ROWS; r++){
+      var row = [];
+      for (var i = 0; i < SLOTS; i++){
+        var rc = document.createElementNS(NS, 'rect');
+        rc.setAttribute('y', r * PITCH);
+        rc.setAttribute('height', CELL);
+        rc.setAttribute('rx', CELL / 2);
+        svg.appendChild(rc);
+        row.push(rc);
+      }
+      rects.push(row);
+    }
+    host.appendChild(svg);
+
+    var segs = [3, 1, 2, 1, 2]; // pill lengths in slots, summing to SLOTS
+    function layout(){
+      var out = [], slot = 0;
+      segs.forEach(function(len){
+        var x = X0 + slot * PITCH, w = len * PITCH - 20;
+        for (var k = 0; k < len; k++) out.push({ x: x, w: w });
+        slot += len;
+      });
+      return out;
+    }
+    function mutate(){
+      var i = Math.floor(Math.random() * segs.length), op = Math.random();
+      var next = i < segs.length - 1;
+      if (op < .35 && segs[i] > 1){
+        var a = 1 + Math.floor(Math.random() * (segs[i] - 1));
+        segs.splice(i, 1, a, segs[i] - a);
+      } else if (op < .65 && next && segs[i] + segs[i + 1] <= MAXLEN){
+        segs.splice(i, 2, segs[i] + segs[i + 1]);
+      } else if (next){
+        var d = Math.random() < .5 ? -1 : 1;
+        if (segs[i] + d >= 1 && segs[i + 1] - d >= 1 && segs[i] + d <= MAXLEN && segs[i + 1] - d <= MAXLEN){
+          segs[i] += d; segs[i + 1] -= d;
+        }
+      }
+    }
+
+    var cur = layout(), from = cur, to = cur, t0 = 0, TWEEN = 750;
+    function paint(){
+      rects.forEach(function(row, r){
+        row.forEach(function(rc, i){
+          var x = cur[i].x, w = cur[i].w;
+          if (r % 2) x = W - x - w; // odd rows run mirrored
+          rc.setAttribute('x', x);
+          rc.setAttribute('width', w);
+        });
+      });
+    }
+    function frame(t){
+      var p = Math.min((t - t0) / TWEEN, 1);
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      cur = to.map(function(b, i){
+        return { x: from[i].x + (b.x - from[i].x) * e, w: from[i].w + (b.w - from[i].w) * e };
+      });
+      paint();
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    function step(){
+      mutate(); mutate();
+      from = cur; to = layout(); t0 = performance.now();
+      requestAnimationFrame(frame);
+    }
+    paint();
+
+    if (!reduce){
+      var timer = null;
+      var run = function(on){
+        if (on && !timer) timer = setInterval(step, 1300);
+        if (!on && timer){ clearInterval(timer); timer = null; }
+      };
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(entries){ run(entries[0].isIntersecting); }).observe(host);
+      } else {
+        run(true);
+      }
+    }
   }
 })();
 </script>
