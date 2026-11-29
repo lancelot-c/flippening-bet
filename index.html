@@ -21,7 +21,7 @@
   --night:#000000;
   --night-line:#3A342C;
 
-  --band-up:#EFEBE5;
+  --band-up:#ffdfaf;
   --band-flat:#FCF7C6;
   /* still read by the commented-out signature chart and counters */
   --eth:var(--ink);
@@ -344,14 +344,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- <p class="eyebrow">ETH / BTC &nbsp;·&nbsp; options carry</p> -->
     <div class="hero-grid">
       <div>
-        <h1>Get paid to wait <span class="flip">for the flippening</span></h1>
+        <h1>Accumulate ETH while waiting <span class="flip">for the flippening</span></h1>
         <p class="lede">
             Weekly option premiums grow your ETH stack as ETH outperforms BTC.
         </p>
         <p class="sublede">
-          The ratio ETH/BTC has been about to flip since 2017. Maybe this cycle, maybe never —
-          nobody selling you a thesis knows. Flippening.bet sells BTC call options against your ETH
-          and pays you the premium while you wait. Patience, finally rewarded.
+            ETH has been about to flip BTC since 2017. Maybe this cycle, maybe never, and anyone selling you a date is guessing. Flippening.bet sells BTC calls against your ETH and turns the premiums into more ETH while you wait. Patience, finally rewarded.
         </p>
         <div class="actions">
           <a class="btn btn-yellow" href="https://testnet.derive.xyz/vaults" target="_blank" rel="noopener noreferrer">Deposit ETH
@@ -361,7 +359,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </div>
         <div class="strip">
           <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Non-custodial vault hosted on Derive.</span>
-          <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> We cannot withdraw your funds even if we want to.</span>
+          <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> We can't steal your funds, even if we wanted to.</span>
           <!-- <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Built on Derive options</span> -->
         </div>
       </div>
@@ -385,8 +383,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             </svg>
           </span>
           <div>
-            <p class="status-title">Your ETH, unchanged.</p>
-            <p class="status-sub">Premium, accruing.</p>
+            <p class="status-title">An options strategy</p>
+            <p class="status-sub">built for the flippening</p>
           </div>
         </div>
         <ul>
@@ -469,8 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <p class="eyebrow">Built by ETH maxis, for ETH maxis</p>
       <h2>How it works</h2>
       <p class="section-lede">
-        This is the options wheel, tuned for the flippening thesis.
-        Strikes sit far enough out that ordinary chop pays you, while your ETH stack grows over time.
+        This is a covered-call-style strategy, built for the flippening. Your BTC call strikes sit far enough out that ordinary chop pays you, and every premium buys more ETH.
       </p>
     </div>
 
@@ -538,8 +535,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <text x="920" y="338" text-anchor="middle">2032</text>
         </svg>
         <div class="chart-side">
-          <span class="key"><i class="swatch sq up"></i> Trending up:<br />earn on ETH going up and weekly premiums</span>
-          <span class="key"><i class="swatch sq flat"></i> Flat or falling:<br />earn weekly premiums that are used to buy more ETH at lower prices</span>
+          <span class="key"><i class="swatch sq flat"></i> Flat or falling:<br />gain on premiums</span>
+          <span class="key"><i class="swatch sq up"></i> Rising:<br />gain on ETH and premiums, lose on BTC calls</span>
         </div>
       </div>
     </div>
@@ -548,22 +545,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="step">
         <div class="num">01</div>
         <h3>Deposit ETH</h3>
-        <p>Funds stay in a non-custodial vault hosted on Derive that only holds ETH. Derive smart contracts prevent us from withdrawing your funds even if we want to.</p>
+        <p>Funds stay in a non-custodial vault hosted on Derive that only holds ETH. Derive's smart contracts prevent us from withdrawing your funds, even if we wanted to.</p>
       </div>
       <div class="step">
         <div class="num">02</div>
         <h3>Sell weekly BTC call options</h3>
-        <p>The vault sells weekly BTC call options 2% out of the money (with a strike price that is 2% above the current price of BTC), whose dollar amount is equal to the dollar amount of all the ETH in the vault.</p>
+        <p>Every week, the vault sells BTC calls 2% out of the money (with a strike price 2% above BTC's current price). The calls are sized to match the full dollar value of the vault's ETH, which backs them as collateral.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
         <h3>Do nothing</h3>
-        <p>The selling of the BTC call options generates weekly USDC premiums. When BTC goes up, you lose on the call options but the loss is compensated by ETH going up and the weekly premiums. When BTC goes down, premiums are used to buy more ETH at lower prices.</p>
+        <p>
+            Selling BTC calls generates weekly USDC premiums.<br /><br />
+            <b>When BTC stays below the strike</b>, the calls expire worthless and the premiums buy more ETH.<br /><br />
+            <b>When BTC rises above the strike</b>, the calls lose money, but the gains on your ETH and the premiums usually offset that loss.</p>
       </div>
       <div class="step">
         <div class="num">04</div>
-        <h3>Earn ETH while you wait for the flippening</h3>
-        <p>Whether the flippening happens or not, whether it happens in 1 year or 10 years, you earn ETH while you wait for it.</p>
+        <h3>Accumulate ETH</h3>
+        <p>Whether the flippening comes in one year, ten years or never, the strategy is built to accumulate ETH over the long term, even if some weeks lose money.</p>
       </div>
     </div>
   </div>
@@ -575,7 +575,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="head">
       <p class="eyebrow">Compare strategies</p>
       <h2>Made for the long wait</h2>
-      <p class="section-lede">Keep your ETH/BTC conviction, and get paid in ETH while you wait.</p>
+      <p class="section-lede">Keep your ETH conviction, and get paid in ETH while you wait.</p>
     </div>
 
     <div class="table-wrap">
@@ -631,19 +631,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
             <td>2% staking APR</td>
           </tr>
           <tr>
-            <th scope="row">Bear market scenario</th>
+            <th scope="row">Bear market</th>
             <td class="me">We use your premiums to buy more ETH as it declines in value</td>
             <td>Liquidated</td>
             <td>Fully exposed to the decline of ETH, cannot buy more ETH at lower prices</td>
           </tr>
           <tr>
-            <th scope="row">Bull market scenario</th>
+            <th scope="row">Bull market</th>
             <td class="me">Fully exposed to the increase of ETH, but small USDC loss as the BTC increase eats your premiums</td>
             <td>Big earnings</td>
             <td>Fully exposed to the increase of ETH</td>
           </tr>
           <tr>
-            <th scope="row">Stagnation scenario</th>
+            <th scope="row">Sideways market</th>
             <td class="me">We use your premiums to buy more ETH</td>
             <td>No earnings</td>
             <td>Low earnings (2% staking APR)</td>
@@ -723,7 +723,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="cta-pills" aria-hidden="true"></div>
   <div class="wrap">
     <div class="cta-inner">
-      <h2>Because ETH is a better BTC</h2>
+      <h2>Because we believe the flippening is inevitable</h2>
       <a class="btn btn-black btn-lg" href="https://testnet.derive.xyz/vaults" target="_blank" rel="noopener noreferrer">Deposit ETH
         <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
