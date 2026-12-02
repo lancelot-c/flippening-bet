@@ -150,7 +150,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 }
 .figure-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:14px;color:var(--muted);margin-bottom:18px}
 .key{display:flex;align-items:center;gap:9px}
-.note{color:var(--faint)}
+.note{color:var(--faint);font-size:11px;}
 .swatch{width:18px;height:2px;display:inline-block;border-radius:2px}
 .swatch.r{background:var(--ink)}
 .swatch.p{background:var(--amber)}
@@ -172,7 +172,7 @@ section{padding:clamp(80px,11vw,150px) 0}
 .chart path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .chart .ratio{stroke:var(--ink);stroke-width:2.25}
 .chart .prem{stroke:var(--amber);stroke-width:2.5}
-.chart .flipline{stroke:var(--eth);stroke-width:1.5;stroke-dasharray:7 6}
+.chart .flipline{stroke:var(--eth);stroke-width:1.5}
 .chart .flipline.muted{stroke:var(--faint)}
 /* dasharray is the dot pattern here, so this line can't use .draw */
 .chart .proj{stroke:var(--ink);stroke-width:2.25;stroke-dasharray:1 8;opacity:0;animation:fadein .9s ease 2.1s forwards}
@@ -392,7 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <ul>
           <li><span class="ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Deposit ETH <em>Completed</em></li>
           <li><span class="ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Sell BTC calls to BTC maxis <em>Weekly</em></li>
-          <li><span class="ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Earn USDC premiums<em>Weekly</em></li>
+          <li><span class="ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Earn USDC<em>Weekly</em></li>
           <li class="pending"><span class="ck"></span> Buy more ETH <em>Accruing</em></li>
         </ul>
       </div>
@@ -478,7 +478,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="figure-head">
         <span class="key"><i class="swatch r"></i> ETH/BTC ratio</span>
         <span class="key"><i class="swatch proj"></i> Imaginary path if the flippening lands in 2032</span>
-        <span class="note">(Invented path, not a forecast)</span>
+        <span class="note">(for simplicity, the chart assumes ETH amplifies BTC's moves, so ETH/BTC moves with BTC)</span>
       </div>
       <div class="figure-body">
         <svg class="chart" viewBox="0 0 1010 360" role="img"
@@ -551,15 +551,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
       <div class="step">
         <div class="num">02</div>
-        <h3>Sell weekly BTC call options</h3>
-        <p>Every week, the vault sells BTC calls 2% out of the money (with a strike price 2% above BTC's current price). The calls are sized to match the full dollar value of the vault's ETH, which backs them as collateral.</p>
+        <h3>Sell BTC calls</h3>
+        <p>Every week, the vault automatically sells BTC call options 2% out of the money (with a strike price 2% above BTC's current price). The calls are sized to match the full dollar value of the vault's ETH, which backs them as collateral.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
-        <h3>Do nothing</h3>
+        <h3>Earn USDC</h3>
         <p>
-            Selling BTC calls generates weekly USDC premiums.<br /><br />
-            <b>When BTC stays below the strike</b>, the calls expire worthless and the premiums buy more ETH.<br /><br />
+            Selling BTC calls earns you weekly USDC premiums.<br /><br />
+            <b>When BTC stays below the strike</b>, the calls expire worthless and the USDC is swapped to ETH.<br /><br />
             <b>When BTC rises above the strike</b>, the calls lose money, but the gains on your ETH and the premiums usually offset that loss.</p>
       </div>
       <div class="step">
