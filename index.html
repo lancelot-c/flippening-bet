@@ -89,11 +89,15 @@ a{color:inherit}
 /* hero */
 .hero{
   color:#fff;overflow:hidden;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
   background:
     radial-gradient(70% 60% at 82% 18%,rgba(251,242,126,.16),transparent 60%),
     radial-gradient(60% 70% at 6% 100%,rgba(176,120,64,.30),transparent 62%),
     linear-gradient(180deg,#1A1612 0%,#0E0C09 100%);
 }
+.hero > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
 .nav{display:flex;align-items:center;gap:14px;padding:22px 0}
 .mark{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:22px;font-weight:600;letter-spacing:-.035em}
 .mark .tile{width:38px;height:38px;border-radius:10px;background:var(--yellow);display:grid;place-items:center}
@@ -105,7 +109,9 @@ a{color:inherit}
 @media(max-width:860px){.nav nav,.badge{display:none}.nav .btn{margin-left:auto}}
 
 .hero-grid{
-  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,72px);align-items:center;
+  flex:1;
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,72px);
+  align-items:center;align-content:center;
   padding:clamp(44px,7vw,100px) 0 clamp(64px,9vw,128px);
 }
 @media(max-width:940px){.hero-grid{grid-template-columns:1fr}}
@@ -693,12 +699,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="card">
         <div class="tag">Works</div>
         <h3>Flat, choppy, slow&#8209;grind markets</h3>
-        <p>The ratio has spent most of the last five years going nowhere in particular. Premium accrues regardless. This is the regime the strategy is built for.</p>
+        <p>BTC spends long stretches going sideways. As long as it stays below the strike, the calls expire worthless and you keep every premium. This is the regime the strategy is built for.</p>
       </div>
       <div class="card">
         <div class="tag">Works</div>
         <h3>A gradual flippening</h3>
-        <p>If ETH grinds up against BTC over quarters rather than days, your out-of-the-money BTC calls expire worthless week after week, and you keep every premium.</p>
+        <p>If ETH grinds up against BTC while BTC also rises past the strike, you lose on the calls. But since ETH is rising faster than BTC, your ETH gains more than offset that loss, on top of the premiums you collect every week.</p>
       </div>
       <div class="card warn">
         <div class="tag">Hurts</div>
@@ -723,12 +729,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
     <ul>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17" stroke-dasharray="2 2.5"/><path d="M4 19l5-6 4 3 7-8"/></svg><b>90% APR is on the premium, not the ETH</b>The premium APR is high to account for the high-volatility of BTC. Realised returns have been and will be lower, and can be negative.</li>
-      <!-- <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6 4-4 6 6"/><path d="M20 9v5h-5"/></svg><b>You can lose money, including all of it</b>Selling BTC calls carries large downside on the way up. The premium you collect is small compared to a big move against you.</li> -->
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14"/><path d="M12 20V10"/><path d="M8 14l4-4 4 4"/></svg><b>Call losses have no ceiling</b>If BTC rises past the strike, the loss on the calls keeps growing as BTC climbs. Gains on your ETH usually offset it, but if BTC rallies hard while ETH lags, you can lose more than the premiums you've earned.</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg><b>Smart contract and venue risk</b>We rely entirely on Derive's infrastructure and smart contracts. Those contracts can have bugs, and Derive can halt trading or misprice options. Audits reduce the risk of bugs; they don't eliminate it.</li>
-      <!-- <li><b>Liquidity is thin at the edges</b>Far-dated, far-strike crypto options often trade with wide spreads. Entry and exit costs are real and vary with conditions.</li> -->
-      <!-- <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5"/><path d="M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/></svg><b>The flippening may simply never happen</b>It has been predicted since 2017. This product does not make it more likely. It only makes waiting cheaper.</li> -->
-      <!-- <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><b>Not advice</b>Nothing here is investment, legal, or tax advice.</li> -->
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><b>Not every premium buys ETH</b>Losses on the BTC calls are paid in USDC, so after a losing week the vault's USDC balance can go negative. When that happens, new premiums go toward repaying that debt first, and the vault only resumes buying ETH once its USDC balance is back above zero.</li>
+
+      <!-- <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6 4-4 6 6"/><path d="M20 9v5h-5"/></svg><b>You can lose money, including all of it</b>Selling BTC calls carries large downside on the way up. The premium you collect is small compared to a big move against you.</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5"/><path d="M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/></svg><b>The flippening may simply never happen</b>It has been predicted since 2017. This product does not make it more likely. It only makes waiting cheaper.</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><b>Not advice</b>Nothing here is investment, legal, or tax advice.</li> -->
     </ul>
   </div>
 </section>
