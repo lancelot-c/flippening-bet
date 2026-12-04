@@ -54,6 +54,7 @@ Keep the `CNAME` file. If it is deleted or renamed, Pages drops the custom domai
 | Compare | `compare` | Table against long ETH / short BTC perps and plain holding |
 | Scenarios | `scenarios` | Markets where the strategy works or hurts |
 | Risks | `risk` | "What can go wrong" list |
+| FAQ | `faq` | Questions as `<details>` accordions; the withdrawal entry is commented out until filled in |
 | Call to action | `start` | Closing deposit button over an animated backdrop |
 
 **Design tokens.** Colors, font stacks, gutters and corner radii are CSS custom properties in the `:root` rule at the top of the `<style>` block. Change them there rather than in individual rules. Outfit sets the hero headline, Newsreader the section headings and Inter the body text.

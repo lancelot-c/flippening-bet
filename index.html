@@ -272,6 +272,24 @@ section{padding:clamp(80px,11vw,150px) 0}
 @media(max-width:960px){.risk ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.risk ul{grid-template-columns:minmax(0,1fr)}}
 
+/* faq */
+.faq{background:var(--cream)}
+.faq-list{max-width:860px;margin:clamp(44px,6vw,72px) auto 0;border-bottom:1px solid var(--ink)}
+.faq details{border-top:1px solid var(--ink)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;
+  cursor:pointer;list-style:none;font-size:clamp(17px,1.5vw,20px);font-weight:500;line-height:1.35;letter-spacing:-.02em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.faq .pm{width:30px;height:30px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;flex:none;transition:transform .25s ease}
+.faq .pm svg{width:12px;height:12px}
+.faq details[open] .pm{transform:rotate(45deg)}
+.faq .a{padding:0 54px 26px 0;max-width:68ch;color:var(--muted);font-size:16px;line-height:1.6}
+.faq .a p:last-child{margin:0}
+.faq .a a{color:var(--ink)}
+@media(max-width:600px){.faq .a{padding-right:0}}
+
 /* closing call to action */
 .cta{
   position:relative;z-index:1;overflow:hidden;background:var(--cream);text-align:center;
@@ -317,6 +335,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
   .status li.pending .ck{animation:none}
   .btn:hover{transform:none}
   .btn:hover .arr{transform:none}
+  .faq .pm{transition:none}
   .rv{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -344,6 +363,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
         <a href="#compare">Compare</a>
         <a href="#scenarios">Scenarios</a>
         <a href="#risk">Risks</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-yellow btn-sm" href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">
         <svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -373,7 +393,7 @@ footer a:hover,footer a:focus-visible{color:#fff}
         </div>
         <div class="strip">
           <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Non-custodial vault hosted on Derive.</span>
-          <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> We can't steal your funds, even if we wanted to.</span>
+          <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> You only pay fees if the vault beats holding ETH.</span>
           <!-- <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Built on Derive options</span> -->
         </div>
       </div>
@@ -740,6 +760,60 @@ footer a:hover,footer a:focus-visible{color:#fff}
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10M7 20.5h10"/><path d="M8 3.5c0 5 8 5 8 8.5s-8 3.5-8 8.5"/><path d="M16 3.5c0 5-8 5-8 8.5s8 3.5 8 8.5"/></svg><b>The flippening may simply never happen</b>It has been predicted since 2017. This product does not make it more likely. It only makes waiting cheaper.</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6v.1"/></svg><b>Not advice</b>Nothing here is investment, legal, or tax advice.</li> -->
     </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Still deciding?</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>What is the flippening?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>The flippening is the moment Ethereum's market cap overtakes Bitcoin's. People have been predicting it since 2017, and it hasn't happened yet.</p></div>
+      </details>
+      <details>
+        <summary>What is Flippening.money?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>A non-custodial vault on Derive for long-term ETH holders. Every week it sells BTC call options against the ETH you deposit, collects the premiums in USDC, and uses them to buy more ETH.</p></div>
+      </details>
+      <details>
+        <summary>Why sell BTC calls instead of ETH calls?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>Selling calls on your own ETH, the classic covered call, caps your upside: if ETH rallies past the strike, you give up the gains. For an ETH holder, that's exactly the rally you're waiting for.</p><p>Selling BTC calls leaves your ETH upside intact. The calls only cost you money when BTC rises past the strike, and when that happens your ETH usually rises too. The case that hurts is BTC outrunning ETH, which is the bet against the flippening.</p></div>
+      </details>
+      <details>
+        <summary>How are the trades chosen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 2% above BTC's current price, sized to the full dollar value of the vault's ETH. When the calls expire worthless, the USDC premium is swapped to ETH.</p></div>
+      </details>
+      <details>
+        <summary>Can you touch my funds?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>No. Your ETH sits in a non-custodial vault hosted on Derive, and Derive's smart contracts prevent us from withdrawing your funds, even if we wanted to. You still take on Derive's own smart contract and venue risk, listed in <a href="#risk">What can go wrong</a>.</p></div>
+      </details>
+      <details>
+        <summary>How much does it cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>There's no management fee, so you pay nothing just for keeping ETH in the vault. The only fee is a 10% performance fee, and its benchmark is ETH itself.</p><p>That means you only pay a fee when the vault does better than simply holding your ETH. If the vault doesn't beat holding ETH, you pay nothing.</p></div>
+      </details>
+      <!-- TODO: fill in how withdrawals work on the Derive vault, then uncomment
+      <details>
+        <summary>How do I withdraw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>…</p></div>
+      </details> -->
+      <details>
+        <summary>The vault only holds ETH. How can it sell BTC calls?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>The calls settle in cash, so the vault never has to deliver BTC. Its ETH backs them as collateral. If BTC ends the week above the strike, the vault pays the difference in USDC, which can leave its USDC balance negative until new premiums repay it.</p><p>The ETH itself is only at stake in an extreme case: if BTC outruns ETH by roughly 100%, for example BTC doubling while ETH stays flat, the collateral no longer covers the calls and the position can be liquidated.</p></div>
+      </details>
+      <details>
+        <summary>Do I need the flippening to happen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>No. The vault accumulates ETH when BTC goes sideways or falls, because the calls expire worthless and every premium buys ETH. The flippening thesis matters because it makes the bad case, BTC outrunning ETH, less likely. Whether it comes in one year, ten years or never, the goal is the same: more ETH over time.</p></div>
+      </details>
+      <details>
+        <summary>Any other questions?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>Ask us in our <a href="https://t.me/+gojo5kb1Z3w5ZDZk" target="_blank" rel="noopener noreferrer">Telegram group</a>.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
