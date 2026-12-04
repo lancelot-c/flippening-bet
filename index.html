@@ -75,7 +75,7 @@ a{color:inherit}
 .btn:hover{transform:translateY(-1px)}
 .btn svg{width:16px;height:16px}
 .btn-yellow{background:var(--yellow);color:var(--ink)}
-.btn-yellow:hover{background:#F6EC5C}
+.btn-yellow:hover{background:#f3d47f}
 .btn-ghost{background:rgba(255,255,255,.09);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.2)}
 .btn-ghost:hover{background:rgba(255,255,255,.15)}
 .btn-sm{height:42px;padding:0 18px;gap:8px;font-size:14px}
@@ -302,7 +302,10 @@ section{padding:clamp(80px,11vw,150px) 0}
 }
 
 footer{background:var(--night);color:var(--faint);padding:calc(36px + var(--r-panel)) 0 40px;margin-top:calc(-1 * var(--r-panel))}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+footer .credit{flex-basis:100%}
+footer a{transition:color .2s}
+footer a:hover,footer a:focus-visible{color:#fff}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
 .rv.in{opacity:1;transform:none}
@@ -351,7 +354,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- <p class="eyebrow">ETH / BTC &nbsp;·&nbsp; options carry</p> -->
     <div class="hero-grid">
       <div>
-        <h1>Earn ETH from<span class="flip">BTC volatility</span></h1>
+        <h1>Earn ETH from <span class="flip">BTC volatility</span></h1>
         <!-- <p class="lede"> -->
             <!-- Flippening.money sells weekly BTC calls against your ETH and uses the premiums to buy more ETH. -->
             <!-- Don't wait for the flippening to put your ETH to work. -->
@@ -641,7 +644,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </tr>
           <tr>
             <th scope="row">No liquidation</th>
-            <td class="me">Only if BTC suddenly doubles while ETH stays flat</td>
+            <td class="me">Liquidation only if BTC outruns ETH by ~100% (e.g. BTC 2x, ETH flat)</td>
             <td>The higher the leverage, the easier it is to be liquidated</td>
             <td><span class="mk yes"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></span></td>
           </tr>
@@ -758,6 +761,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <span>Flippening.money — Earn ETH from BTC volatility</span>
     <span>Not financial advice. Capital at risk.</span>
+    <span class="credit">Built and curated by Lancelot Chardonnet (<a href="https://x.com/frigodor" target="_blank" rel="noopener">@frigodor</a>)</span>
   </div>
 </footer>
 
