@@ -785,8 +785,16 @@ footer a:hover,footer a:focus-visible{color:#fff}
         <div class="a"><p>Selling calls on your own ETH, the classic covered call, caps your upside: if ETH rallies past the strike, you give up the gains. For an ETH holder, that's exactly the rally you're waiting for.</p><p>Selling BTC calls leaves your ETH upside intact. The calls only cost you money when BTC rises past the strike, and when that happens your ETH usually rises too. The case that hurts is BTC outrunning ETH, which is the bet against the flippening.</p></div>
       </details>
       <details>
+        <summary>Why does this strategy work?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p><a href="https://defillama.com/correlation" target="_blank" rel="noopener noreferrer">According to DefiLlama</a>, BTC and ETH have a correlation of about 0.9, one of the highest between any two major crypto assets. They tend to move together, and because ETH's market cap is much smaller than BTC's, ETH tends to amplify BTC's moves.</p><p>That's why, when the vault loses on the BTC calls, the gains on your ETH very often make up for it, so the strategy works in normal market conditions.</p><p>The opportunity comes from the gap between BTC's and ETH's market caps, which is where the name Flippening.money comes from. Once the flippening happens and ETH becomes the bigger asset, this opportunity will likely disappear.</p></div>
+      </details>
+      <details>
         <summary>How are the trades chosen?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <div class="a"><p>The vault follows the same rule every week: it sells BTC calls with a strike 2% above BTC's current price, sized to the full dollar value of the vault's ETH. When the calls expire worthless, the USDC premium is swapped to ETH.</p></div>
+      </details>
+      <details>
+        <summary>Why a 2% out-of-the-money strike?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>It's a trade-off between income and safety. A strike closer to BTC's price earns a bigger premium, but the calls end up losing money more often. A strike further away loses less often, but earns so little that it buys very little ETH.</p><p>2% sits in between: a meaningful premium every week, with a small buffer before a BTC rise starts to cost anything. The buffer doesn't need to be wide, because when BTC rises past it, ETH usually rises too.</p></div>
       </details>
       <details>
         <summary>Can you touch my funds?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
@@ -796,11 +804,10 @@ footer a:hover,footer a:focus-visible{color:#fff}
         <summary>How much does it cost?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <div class="a"><p>There's no management fee, so you pay nothing just for keeping ETH in the vault. The only fee is a 10% performance fee, and its benchmark is ETH itself.</p><p>That means you only pay a fee when the vault does better than simply holding your ETH. If the vault doesn't beat holding ETH, you pay nothing.</p></div>
       </details>
-      <!-- TODO: fill in how withdrawals work on the Derive vault, then uncomment
       <details>
-        <summary>How do I withdraw?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
-        <div class="a"><p>…</p></div>
-      </details> -->
+        <summary>How long do I need to wait to withdraw from the vault?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
+        <div class="a"><p>You request a withdrawal from the vault's page on Derive, and the vault then settles it. Your ETH backs the calls the vault sold that week, so we can only process pending withdrawals once those calls expire. That means you wait up to one week.</p></div>
+      </details>
       <details>
         <summary>The vault only holds ETH. How can it sell BTC calls?<span class="pm" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></summary>
         <div class="a"><p>The calls settle in cash, so the vault never has to deliver BTC. Its ETH backs them as collateral. If BTC ends the week above the strike, the vault pays the difference in USDC, which can leave its USDC balance negative until new premiums repay it.</p><p>The ETH itself is only at stake in an extreme case: if BTC outruns ETH by roughly 100%, for example BTC doubling while ETH stays flat, the collateral no longer covers the calls and the position can be liquidated.</p></div>
